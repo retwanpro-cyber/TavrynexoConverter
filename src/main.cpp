@@ -355,7 +355,7 @@ static std::vector<std::wstring> OpenFiles(int conv) {
   std::wstring buf(65536, L'\0');
   OPENFILENAMEW o{}; o.lStructSize = sizeof(o); o.hwndOwner = g_hwnd;
   o.lpstrFilter = flt.c_str(); o.lpstrFile = &buf[0]; o.nMaxFile = (DWORD)buf.size();
-  o.Flags = OFN_ALLOWMULTIPLE | OFN_EXPLORER | OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
+  o.Flags = OFN_ALLOWMULTISELECT | OFN_EXPLORER | OFN_FILEMUSTEXIST | OFN_PATHMUSTEXIST | OFN_NOCHANGEDIR;
   std::vector<std::wstring> files;
   if (!GetOpenFileNameW(&o)) return files;
   const wchar_t* p = buf.c_str();
