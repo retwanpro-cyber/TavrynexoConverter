@@ -1,0 +1,12 @@
+cmake_minimum_required(VERSION 3.20)
+project(TavrynexoConverter LANGUAGES CXX RC)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded")   # static CRT: no VC++ redistributable needed
+add_executable(TavrynexoConverter WIN32 src/main.cpp res/app.rc)
+target_compile_definitions(TavrynexoConverter PRIVATE UNICODE _UNICODE NOMINMAX)
+if(MSVC)
+  target_compile_options(TavrynexoConverter PRIVATE /utf-8 /W3 /O2 /EHsc)
+  target_link_options(TavrynexoConverter PRIVATE /MANIFEST:NO)
+endif()
+target_link_libraries(TavrynexoConverter PRIVATE gdiplus shell32 shlwapi ole32 comdlg32 dwmapi user32 gdi32 uuid)
